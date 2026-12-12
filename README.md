@@ -42,7 +42,7 @@ Smart Coffee Shop is a Computer Networks Lab semester project that simulates the
 - Refer to the PDF report for the documented network configuration and project screenshots.
 
 ## Project Team
-- Sibgha Ahmad — INFT25110102424
+- Sibgha Ahmad — INFT251101024
 - Laiba Ishtiaq — INFT251101041
 - Fatima Majid — INFT251101009
 - Erum Jameel — INFT251101046
