@@ -43,13 +43,13 @@ Smart Coffee Shop is a Computer Networks Lab semester project that simulates the
 
 ## Project Team
 - Sibgha Ahmad — INFT25110102424
-- Laiba Ishtiaq — INFT25110104141
+- Laiba Ishtiaq — INFT251101041
 - Fatima Majid — INFT251101009
 - Erum Jameel — INFT251101046
 
 ## Author
-Laiba Ishtiaq  
-Roll Number: INFT25110104141
+Sibgha Ahmed  
+Roll Number: INFT251101024
 
 ## Signature
-Laiba Ishtiaq
+Sibgha Ahmed
