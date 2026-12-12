@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Cup Cafe</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f1e8;color:#38271d}
+header{background:#302017;color:white;padding:22px;text-align:center}
+header h1{color:#e8bd83;font-size:32px}
+nav{background:#563927;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:12px;font-weight:bold}
+.hero{text-align:center;padding:55px 15px;background:#755039;color:white}
+.hero h2{font-size:32px;color:#ffdda8;margin-bottom:12px}
+section{padding:35px 5%}
+.section-title{text-align:center;color:#674329;margin-bottom:25px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card,.panel{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0001}
+.card{text-align:center}
+.card .emoji{font-size:52px}
+.card h3{margin:12px 0}
+.price{color:#9a5c2e;font-weight:bold;margin:12px}
+button{border:0;border-radius:6px;padding:11px 17px;background:#74462d;color:white;cursor:pointer;margin:4px}
+button:hover{background:#a36a40}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5c5b5;border-radius:6px;margin:7px 0 15px;font-size:14px}
+label{font-weight:bold}
+.checkout{max-width:800px;margin:auto}
+.cart-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ddd}
+.total{font-size:22px;font-weight:bold;margin:18px 0;color:#76472b}
+.small{font-size:13px;color:#777}
+.staff{display:inline-block;background:#f8eee3;padding:18px;margin:7px;border-radius:10px;min-width:140px}
+footer{background:#302017;color:white;text-align:center;padding:22px}
+.hidden{display:none!important}
+.success{text-align:center;padding:25px}
+.success-icon{font-size:65px;color:#27864b}
+.order-number{font-size:30px;color:#a36a40;margin:12px}
+.receipt{text-align:left;background:#f8f3ed;padding:18px;border-radius:10px;margin:20px 0}
+.status{display:flex;justify-content:space-between;gap:5px;margin:20px 0}
+.step{flex:1;text-align:center;padding:12px 3px;border-bottom:5px solid #ddd;font-size:12px}
+.step.active{border-color:#29935b;color:#207444;font-weight:bold}
+.timer{color:#b33d2e;font-weight:bold;margin:15px 0}
+@media(max-width:600px){
+nav a{display:inline-block;margin:7px}
+.status{flex-wrap:wrap}
+.step{min-width:40%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>☕ BREW HAVEN COFFEE SHOP</h1>
+<p>Fresh Coffee • Delicious Food • Happy Moments</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#menu">Menu</a>
+<a href="#staff">Our Staff</a>
+<a href="#checkout">Order Now</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>Welcome to Brew Haven Coffee Shop</h2>
+<p>Your favourite coffee and delicious food, delivered fresh!</p>
+<br>
+<a href="#menu"><button>Explore Our Menu</button></a>
+</div>
+
+<section id="menu">
+<h2 class="section-title">Our Delicious Menu</h2>
+<div class="menu" id="menuList"></div>
+</section>
+
+<section id="staff">
+<h2 class="section-title">Meet Our Team</h2>
+<div class="panel" style="text-align:center">
+<div class="staff"><div class="emoji">👨‍💼</div><h3>Sibgha Ahmed</h3><p>Manager</p></div>
+<div class="staff"><div class="emoji">☕</div><h3>Laiba Ishtiaq</h3><p>Head Barista</p></div>
+<div class="staff"><div class="emoji">👩‍🍳</div><h3>Erum Jameel</h3><p>Chef</p></div>
+<div class="staff"><div class="emoji">💳</div><h3>Fatima Majid</h3><p>Cashier</p></div>
+</div>
+</section>
+
+<section id="checkout">
+<h2 class="section-title">Secure Checkout</h2>
+
+<div class="panel checkout" id="checkoutPanel">
+
+<h3>1. Your Shopping Cart</h3>
+<div id="cart">Your cart is empty.</div>
+<div class="total">Total: Rs. <span id="total">0</span></div>
+
+<hr><br>
+<h3>2. Customer Information</h3>
+
+<label>Full Name</label>
+<input id="name" placeholder="Enter your full name">
+
+<label>Phone Number</label>
+<input id="phone" type="tel" placeholder="03XXXXXXXXX">
+
+<label>Order Type</label>
+<select id="orderType" onchange="toggleAddress()">
+<option value="Delivery">Home Delivery</option>
+<option value="Pickup">Pickup from Cafe</option>
+<option value="Dine In">Dine In</option>
+</select>
+
+<div id="addressBox">
+<label>Delivery Address</label>
+<textarea id="address" placeholder="Enter complete delivery address"></textarea>
+</div>
+
+<hr><br>
+<h3>3. Payment Method</h3>
+<select id="payment">
+<option value="Cash on Delivery">Cash on Delivery</option>
+<option value="Pay at Counter">Pay at Counter</option>
+<option value="Online Payment (Demo)">Online Payment (Demo)</option>
+</select>
+
+<p class="small">Online payment is a demo option. No real payment is collected.</p>
+
+<hr><br>
+<h3>4. Confirm Your Order</h3>
+
+<div class="timer">Checkout Timer: <span id="timer">05:00</span></div>
+<p class="small">Your demo checkout session lasts five minutes after adding your first item.</p>
+
+<button onclick="placeOrder()" id="placeBtn" style="width:100%;padding:15px;font-size:16px">
+CONFIRM & PLACE ORDER
+</button>
+
+<button onclick="resetTimer()">Reset Timer</button>
+
+<p id="error" style="color:#b33d2e;margin-top:12px"></p>
+
+</div>
+
+<!-- ORDER CONFIRMATION -->
+
+<div class="panel checkout hidden" id="confirmation">
+
+<div class="success">
+<div class="success-icon">✓</div>
+<h2>Order Successfully Placed!</h2>
+<p>Thank you for choosing Brew Haven Coffee Shop.</p>
+<div class="order-number" id="orderNumber"></div>
+<p class="small">Please save your order number.</p>
+</div>
+
+<div class="receipt">
+<h3>ORDER RECEIPT</h3><br>
+<p><b>Customer:</b> <span id="rName"></span></p>
+<p><b>Phone:</b> <span id="rPhone"></span></p>
+<p><b>Order Type:</b> <span id="rType"></span></p>
+<p><b>Address:</b> <span id="rAddress"></span></p>
+<p><b>Payment:</b> <span id="rPayment"></span></p>
+<hr><br>
+<div id="rItems"></div>
+<hr><br>
+<h3>Total: Rs. <span id="rTotal"></span></h3>
+<p class="small">Estimated preparation/delivery time: 25 minutes (demo estimate).</p>
+</div>
+
+<h3>Track Your Order</h3>
+<div class="status">
+<div class="step active" id="s1">✓<br>Received</div>
+<div class="step" id="s2">2<br>Preparing</div>
+<div class="step" id="s3">3<br>Ready</div>
+<div class="step" id="s4">4<br>Completed</div>
+</div>
+
+<p id="trackingText" style="text-align:center;color:#287c49;font-weight:bold">
+Your order has been received!
+</p>
+
+<button onclick="window.print()" style="width:100%">PRINT RECEIPT</button>
+<button onclick="newOrder()" style="width:100%">PLACE NEW ORDER</button>
+
+</div>
+</section>
+
+<footer>
+<h3>BREW HAVEN COFFEE SHOP</h3>
+<p>Main Market, Rahim Yar Khan</p>
+<p>Phone: 0300-1234567</p>
+<p>Open Daily: 9 AM - 11 PM</p>
+<p>© 2026 Brew Haven Coffee Shop</p>
+</footer>
+
+<script>
+const products=[
+{name:"Espresso",price:350,icon:"☕",desc:"Strong classic coffee"},
+{name:"Cappuccino",price:450,icon:"🥤",desc:"Creamy milk foam coffee"},
+{name:"Cafe Latte",price:500,icon:"☕",desc:"Smooth and rich latte"},
+{name:"Cold Coffee",price:400,icon:"🧋",desc:"Chilled refreshing drink"},
+{name:"Mocha",price:550,icon:"🍫",desc:"Coffee with chocolate"},
+{name:"Green Tea",price:200,icon:"🍵",desc:"Fresh green tea"},
+{name:"Chocolate Cake",price:350,icon:"🍰",desc:"Fresh chocolate cake"},
+{name:"Donut",price:220,icon:"🍩",desc:"Sweet glazed donut"},
+{name:"Chicken Sandwich",price:400,icon:"🥪",desc:"Fresh chicken sandwich"},
+{name:"French Fries",price:300,icon:"🍟",desc:"Crispy golden fries"},
+{name:"Chicken Burger",price:550,icon:"🍔",desc:"Juicy chicken burger"},
+{name:"Pizza Slice",price:450,icon:"🍕",desc:"Cheesy pizza slice"}
+];
+
+let cart=[];
+let timeLeft=300;
+let timerInterval=null;
+let expired=false;
+let orderCounter=1025;
+let trackingInterval=null;
+let trackingStage=1;
+
+const menu=document.getElementById("menuList");
+
+products.forEach((p,i)=>{
+menu.innerHTML+=`
+<div class="card">
+<div class="emoji">${p.icon}</div>
+<h3>${p.name}</h3>
+<p>${p.desc}</p>
+<div class="price">Rs. ${p.price}</div>
+<button onclick="addItem(${i})">ADD TO CART</button>
+</div>`;
+});
+
+function addItem(index){
+if(expired){showError("Checkout time expired. Reset the timer first.");return;}
+const p=products[index];
+let found=cart.find(x=>x.name===p.name);
+if(found)found.qty++;
+else cart.push({name:p.name,price:p.price,qty:1});
+renderCart();
+startTimer();
+showError("");
+}
+
+function changeQty(i,n){
+cart[i].qty+=n;
+if(cart[i].qty<=0)cart.splice(i,1);
+renderCart();
+}
+
+function renderCart(){
+let html="",total=0;
+if(cart.length===0)html="Your cart is empty.";
+cart.forEach((p,i)=>{
+let sub=p.price*p.qty;
+total+=sub;
+html+=`
+<div class="cart-row">
+<div><b>${p.name}</b><br>Rs. ${p.price} × ${p.qty}</div>
+<div>
+<b>Rs. ${sub}</b><br>
+<button onclick="changeQty(${i},1)">+</button>
+<button onclick="changeQty(${i},-1)">−</button>
+</div>
+</div>`;
+});
+document.getElementById("cart").innerHTML=html;
+document.getElementById("total").innerText=total;
+}
+
+function startTimer(){
+if(timerInterval||expired)return;
+timerInterval=setInterval(()=>{
+timeLeft--;
+let m=Math.floor(timeLeft/60);
+let s=timeLeft%60;
+document.getElementById("timer").innerText=
+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+if(timeLeft<=0){
+clearInterval(timerInterval);
+timerInterval=null;
+expired=true;
+document.getElementById("placeBtn").disabled=true;
+showError("Session expired! Reset the timer to start again.");
+}
+},1000);
+}
+
+function resetTimer(){
+clearInterval(timerInterval);
+timerInterval=null;
+timeLeft=300;
+expired=false;
+document.getElementById("placeBtn").disabled=false;
+document.getElementById("timer").innerText="05:00";
+showError("");
+}
+
+function toggleAddress(){
+const type=document.getElementById("orderType").value;
+document.getElementById("addressBox").style.display=
+type==="Delivery"?"block":"none";
+}
+
+function showError(message){
+document.getElementById("error").innerText=message;
+}
+
+function placeOrder(){
+const name=document.getElementById("name").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const type=document.getElementById("orderType").value;
+const address=document.getElementById("address").value.trim();
+const payment=document.getElementById("payment").value;
+
+if(expired){showError("Your checkout session has expired.");return;}
+if(!name||!phone){showError("Please enter your name and phone number.");return;}
+if(!/^[0-9+\-\s]{7,15}$/.test(phone)){showError("Please enter a valid phone number.");return;}
+if(type==="Delivery"&&!address){showError("Please enter your delivery address.");return;}
+if(cart.length===0){showError("Please add products to your cart.");return;}
+
+const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
+const orderId="GC"+orderCounter++;
+
+document.getElementById("orderNumber").innerText=orderId;
+document.getElementById("rName").innerText=name;
+document.getElementById("rPhone").innerText=phone;
+document.getElementById("rType").innerText=type;
+document.getElementById("rAddress").innerText=
+type==="Delivery"?address:"Not applicable";
+document.getElementById("rPayment").innerText=payment;
+document.getElementById("rTotal").innerText=total;
+
+let items="";
+cart.forEach(p=>{
+items+=`<p>${p.name} × ${p.qty} — Rs. ${p.price*p.qty}</p>`;
+});
+document.getElementById("rItems").innerHTML=items;
+
+clearInterval(timerInterval);
+timerInterval=null;
+
+document.getElementById("checkoutPanel").classList.add("hidden");
+document.getElementById("confirmation").classList.remove("hidden");
+
+trackingStage=1;
+updateTracking();
+
+if(trackingInterval)clearInterval(trackingInterval);
+trackingInterval=setInterval(()=>{
+if(trackingStage<4){
+trackingStage++;
+updateTracking();
+}else{
+clearInterval(trackingInterval);
+trackingInterval=null;
+}
+},10000);
+
+document.getElementById("confirmation").scrollIntoView({behavior:"smooth"});
+}
+
+function updateTracking(){
+const labels=["Order received","Your order is being prepared","Your order is ready","Order completed"];
+for(let i=1;i<=4;i++){
+document.getElementById("s"+i).classList.toggle("active",i<=trackingStage);
+}
+document.getElementById("trackingText").innerText=labels[trackingStage-1];
+}
+
+function newOrder(){
+clearInterval(trackingInterval);
+trackingInterval=null;
+cart=[];
+renderCart();
+document.getElementById("confirmation").classList.add("hidden");
+document.getElementById("checkoutPanel").classList.remove("hidden");
+document.getElementById("name").value="";
+document.getElementById("phone").value="";
+document.getElementById("address").value="";
+document.getElementById("orderType").value="Delivery";
+toggleAddress();
+resetTimer();
+document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
